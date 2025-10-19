@@ -1,0 +1,142 @@
+import java.util.LinkedList;
+
+class Pilha<T> {
+    private LinkedList<T> elementos = new LinkedList<>();
+    
+    public void empilhar(T elemento) {
+        elementos.addLast(elemento);
+    }
+    
+    public T desempilhar() {
+        if (estaVazia()) {
+            throw new RuntimeException("Pilha vazia!");
+        }
+        return elementos.removeLast();
+    }
+    
+    public boolean estaVazia() {
+        return elementos.isEmpty();
+    }
+    
+    public T topo() {
+        if (estaVazia()) {
+            throw new RuntimeException("Pilha vazia!");
+        }
+        return elementos.getLast();
+    }
+    
+    public int tamanho() {
+        return elementos.size();
+    }
+}
+
+class Fila<T> {
+    private LinkedList<T> elementos = new LinkedList<>();
+    
+    public void enfileirar(T elemento) {
+        elementos.addLast(elemento);
+    }
+    
+    public T desenfileirar() {
+        if (estaVazia()) {
+            throw new RuntimeException("Fila vazia!");
+        }
+        return elementos.removeFirst();
+    }
+    
+    public boolean estaVazia() {
+        return elementos.isEmpty();
+    }
+    
+    public T primeiro() {
+        if (estaVazia()) {
+            throw new RuntimeException("Fila vazia!");
+        }
+        return elementos.getFirst();
+    }
+    
+    public int tamanho() {
+        return elementos.size();
+    }
+}
+
+public class TestePilhaFila {
+    public static void main(String[] args) {
+        System.out.println("TESTANDO PILHA");
+        Pilha<String> pilha = new Pilha<>();
+        
+        pilha.empilhar("Primeiro");
+        pilha.empilhar("Segundo");
+        pilha.empilhar("Terceiro");
+        
+        System.out.println("Topo da pilha: " + pilha.topo());
+        System.out.println("Desempilhando: " + pilha.desempilhar());
+        System.out.println("Desempilhando: " + pilha.desempilhar());
+        System.out.println("Desempilhando: " + pilha.desempilhar());
+        
+        System.out.println("\nTESTANDO FILA");
+        Fila<String> fila = new Fila<>();
+        
+        fila.enfileirar("Primeiro");
+        fila.enfileirar("Segundo");
+        fila.enfileirar("Terceiro");
+        
+        System.out.println("Primeiro da fila: " + fila.primeiro());
+        System.out.println("Desenfileirando: " + fila.desenfileirar());
+        System.out.println("Desenfileirando: " + fila.desenfileirar());
+        System.out.println("Desenfileirando: " + fila.desenfileirar());
+    }
+}
+
+1) Função "Desfazer" em Editor de Texto
+
+Resposta: PILHA
+
+Explicação: 
+A função"Desfazer" precisa reverter as ações na ordem inversa em que foram realizadas (LIFO - Last In, First Out). A pilha é perfeita para esse cenário porque:
+
+· Cada ação é "empilhada" quando executada
+· Ao desfazer, a última ação (topo da pilha) é removida primeiro
+· Isso garante que as ações sejam desfeitas na ordem correta (da mais recente para a mais antiga)
+
+2) Sistema de Exames Hospitalares
+
+Resposta: PILHA implementada com LISTA ENCADEADA
+
+Justificativa:
+
+Por que Pilha?
+
+· O sistema precisa imprimir os exames na ordem inversa (do último para o primeiro)
+· A pilha fornece naturalmente essa funcionalidade (LIFO)
+· Basta empilhar cada exame conforme chega e depois desempilhar para obter na ordem inversa
+
+Por que Lista Encadeada?
+
+· Não sabemos quantos exames serão realizados por dia
+· Lista encadeada permite crescimento dinâmico sem preocupação com tamanho fixo
+· Inserções e remoções no topo são O(1) em lista encadeada
+· Arrays teriam tamanho fixo ou precisariam de redimensionamento custoso
+
+3) Sistema com Fila e Pilha Simultâneas
+
+Resposta:
+
+Ordem Final de Execução:
+
+1. Primeiro: Tarefas prioritárias da PILHA (em ordem LIFO)
+2. Depois: Tarefas normais da FILA (em ordem FIFO)
+
+Explicação Detalhada:
+
+Funcionamento do Sistema:
+
+· Tarefas chegam e vão para a Fila (FIFO - First In, First Out)
+· Tarefas prioritárias são movidas para a Pilha (LIFO - Last In, First Out)
+· O sistema processa primeiro TODAS as tarefas da pilha, depois as da fila
+
+Justificativa:
+
+· A pilha garante que tarefas prioritárias sejam processadas imediatamente e na ordem inversa de chegada
+· A fila mantém a ordem justa para tarefas normais (primeiro a chegar, primeiro a ser atendido)
+· Essa combinação permite tanto urgência (pilha) quanto fairnes (fila) no sistema
